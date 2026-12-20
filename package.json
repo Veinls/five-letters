@@ -9,7 +9,7 @@
   "scripts": {
     "lint": "npm run lint:js && npm run lint:css && npm run format:check",
     "lint:js": "eslint . --max-warnings 0",
-    "lint:css": "stylelint \"deploy/**/*.css\" --max-warnings 0",
+    "lint:css": "stylelint \"styles.css\" --max-warnings 0",
     "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix && npm run format",
     "test": "node --test tests/logic.test.cjs",
     "check": "npm run lint && npm test",

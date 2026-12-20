@@ -2,9 +2,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const E = require('../deploy/engine.js');
+const E = require('../engine.js');
 
-require('../deploy/dictionary.js');
+require('../dictionary.js');
 const dict = new Set(WORDS);
 const game = (answer) => ({ answer, guesses: [], draft: '' });
 

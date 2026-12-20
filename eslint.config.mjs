@@ -27,14 +27,14 @@ export default [
     },
   },
   {
-    files: ['deploy/**/*.js'],
+    files: ['app.js', 'engine.js', 'dictionary.js'],
     languageOptions: {
       sourceType: 'script',
       globals: { ...globals.browser, WordGame: 'readonly', WORDS: 'readonly' },
     },
   },
   {
-    files: ['deploy/engine.js'],
+    files: ['engine.js'],
     languageOptions: { globals: { module: 'readonly' } },
   },
   {
