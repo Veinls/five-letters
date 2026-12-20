@@ -1,0 +1,28 @@
+{
+  "name": "five-letters-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статическая браузерная игра Пять букв",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+  },
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:css && npm run format:check",
+    "lint:js": "eslint . --max-warnings 0",
+    "lint:css": "stylelint \"deploy/**/*.css\" --max-warnings 0",
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix && npm run format",
+    "test": "node --test tests/logic.test.cjs",
+    "check": "npm run lint && npm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "stylelint": "17.16.0",
+    "stylelint-config-recommended": "18.0.0"
+  }
+}

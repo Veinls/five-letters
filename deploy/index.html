@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta
+      name="description"
+      content="Пять букв, шесть попыток. Неспешная игра со словами — прямо в браузере."
+    />
+    <title>Пять букв — маленькая разминка для ума</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./dictionary.js" defer></script>
+    <script src="./engine.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M20.5 14a8.6 8.6 0 0 1-10.5-10.5A9 9 0 1 0 20.5 14Z" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <path d="M5 20V10h4v10m2 0V4h4v16m2 0v-7h4v7" />
+        </symbol>
+        <symbol id="i-help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9a2.5 2.5 0 0 1 5 .4c0 1.8-2.5 1.8-2.5 3.6m0 3v.1" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5" /></symbol>
+        <symbol id="i-delete" viewBox="0 0 24 24">
+          <path d="m9 5-7 7 7 7h12V5Zm3 4 6 6m0-6-6 6" />
+        </symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24">
+          <path d="M20 7H8a5 5 0 0 0 0 10h10M16 3l4 4-4 4" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="page">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Пять букв — главная"
+          ><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+          >пять букв<span class="brand-dot">.</span></a
+        >
+        <span class="header-note">МАЛЕНЬКАЯ РАЗМИНКА ДЛЯ УМА</span>
+        <nav aria-label="Меню игры">
+          <button class="icon-button" id="stats-button" aria-label="Статистика" title="Статистика">
+            <svg><use href="#i-chart" /></svg>
+          </button>
+          <button
+            class="icon-button"
+            id="help-button"
+            aria-label="Правила игры"
+            title="Правила игры"
+          >
+            <svg><use href="#i-help" /></svg>
+          </button>
+          <span class="nav-divider"></span>
+          <button
+            class="icon-button"
+            id="theme-button"
+            aria-label="Включить тёмную тему"
+            title="Сменить тему"
+          >
+            <svg><use href="#i-moon" /></svg>
+          </button>
+        </nav>
+      </header>
+      <main>
+        <aside class="intro">
+          <div class="eyebrow"><span></span> ИГРА СО СЛОВАМИ</div>
+          <h1>Пять букв.<br />Шесть попыток.<br /><em>Одна разгадка.</em></h1>
+          <p class="lead">
+            Сделайте паузу. Найдите слово.<br />Иногда всё складывается<br />с первой буквы.
+          </p>
+          <div class="legend" aria-label="Значения цветов">
+            <div><span class="sample correct">А</span><span>Буква на своём месте</span></div>
+            <div>
+              <span class="sample present">Б</span><span>Есть в слове, но в другом месте</span>
+            </div>
+            <div><span class="sample absent">В</span><span>Такой буквы в слове нет</span></div>
+          </div>
+          <div class="personal">
+            <span class="personal-label">ВАШ РИТМ</span>
+            <div>
+              <strong id="streak-count">0</strong
+              ><span>побед подряд<br /><small>У каждого слова есть свой ключ.</small></span>
+            </div>
+          </div>
+        </aside>
+        <section class="game" aria-label="Игровое поле">
+          <div class="game-top">
+            <span class="session-label"><span class="live-dot"></span> СВОБОДНАЯ ИГРА</span
+            ><span id="attempt-label">Попытка 1 из 6</span>
+          </div>
+          <div id="board" class="board" role="group" aria-label="Шесть строк по пять букв"></div>
+          <div id="message" class="message" role="status" aria-live="polite">
+            Начните с любого слова из пяти букв
+          </div>
+          <div id="result" class="result" hidden>
+            <button class="primary" id="play-again">
+              Ещё одно слово <svg><use href="#i-arrow" /></svg></button
+            ><button class="text-button" id="result-stats">Статистика</button>
+          </div>
+          <div id="keyboard" class="keyboard" role="group" aria-label="Экранная клавиатура"></div>
+          <div class="game-bottom">
+            <span
+              ><kbd>Enter</kbd> проверить <span class="hint-space"><kbd>⌫</kbd> стереть</span></span
+            ><button class="text-button" id="restart">
+              <svg><use href="#i-repeat" /></svg> Новая игра
+            </button>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>Слова заканчиваются. Любопытство — нет.</span
+        ><span>Без таймера. Без спешки. <span class="footer-dot">✳</span></span>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-top">
+        <span class="eyebrow">ПЯТЬ БУКВ</span
+        ><button class="icon-button" id="close-modal" aria-label="Закрыть окно">
+          <svg><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="modal-content"></div>
+    </dialog>
+    <noscript><div class="noscript">Для игры включите JavaScript в браузере.</div></noscript>
+  </body>
+</html>
